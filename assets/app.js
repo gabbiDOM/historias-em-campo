@@ -249,8 +249,12 @@
 
     // Gols apontam para o número do jogo. Se a numeração dos jogos segue de uma temporada para a
     // outra (recomendado), o número basta; se recomeçar, vale a Temporada da aba Gols (ou a ordem das linhas).
-    const idsRepetidos = new Set(todosJogos.map(g => g.id)).size < todosJogos.length;
-    const chaveJogo = (temporada, id) => idsRepetidos ? `${temporada}#${id}` : String(id);
+    // Só o número que aparece em mais de um jogo precisa da temporada: um número repetido por engano
+    // não pode desligar os gols de todos os outros jogos.
+    const contaId = new Map();
+    todosJogos.forEach(g => contaId.set(String(g.id), (contaId.get(String(g.id)) || 0) + 1));
+    const idsRepetidos = [...contaId.values()].some(c => c > 1);
+    const chaveJogo = (temporada, id) => (contaId.get(String(id)) || 0) > 1 ? `${temporada}#${id}` : String(id);
     const byId = new Map(games.map(g => [chaveJogo(g.temporada, g.id), g]));
     // Jogos de episódios que ainda não estrearam: os gols deles ficam escondidos sem gerar aviso.
     const jogosOcultos = new Set(todosJogos.filter(g => !epOk(g.temporada, g.ep)).map(g => chaveJogo(g.temporada, g.id)));
@@ -262,6 +266,13 @@
       const g = byId.get(kj);
       if (!g) { if (r.autor && !jogosOcultos.has(kj)) warnings.push(`Gol de ${r.autor} aponta para o jogo ${r.jogo}, que não existe na aba Jogos.`); return; }
       if (r.autor) g.gols.push({ autor: String(r.autor), assist: String(r.assistencia || ''), minuto: parseMinute(r.minuto) });
+    });
+    // Número de jogo menor que o anterior na mesma temporada costuma ser erro de digitação.
+    const ultimoId = new Map();
+    todosJogos.forEach(g => {
+      const u = ultimoId.get(g.temporada);
+      if (u != null && Number(g.id) <= u) warnings.push(`Jogo ${g.id} (${g.adv}) está fora da sequência: vem depois do jogo ${u} na aba Jogos. Confira o número.`);
+      ultimoId.set(g.temporada, Math.max(u ?? -Infinity, Number(g.id)));
     });
     games.forEach(g => {
       g.gols.sort((a, b) => (a.minuto ? a.minuto.ordem : 999) - (b.minuto ? b.minuto.ordem : 999));
