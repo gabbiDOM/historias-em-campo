@@ -311,7 +311,7 @@ tr.fora td { opacity: .65; }
 .artilheiro-numeros small { opacity: .75; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .artilheiro .botao { margin-top: auto; align-self: flex-start; }
 .artilheiro-foto { position: relative; display: flex; align-items: flex-end; justify-content: center; }
-.artilheiro-foto img { position: absolute; bottom: 0; right: -6%; height: 97%; width: 116%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
+.artilheiro-foto img { position: absolute; bottom: 0; right: -6%; height: 97%; width: 116%; object-fit: contain; object-position: bottom center; transform: scale(1.4); transform-origin: 60% 100%; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
 .artilheiro-foto .avatar { margin: auto; }
 
 /* destaque da temporada (Início): lado claro para o logo, painel verde com filete vermelho para a arte */
