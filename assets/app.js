@@ -718,21 +718,23 @@
     </div>`;
   }
 
-  // Artilheiro da temporada: usa a foto de corpo inteiro (fotos-corpo.json) quando existir.
+  // Craque da temporada (mais gols + assistências): usa a foto de corpo inteiro (fotos-corpo.json) quando existir.
   function scorerCard(M, art, jogos) {
-    if (!art) return '<div class="card"><h3>Artilheiro da temporada</h3><p class="mudo">Aparece quando houver gols registrados.</p></div>';
+    if (!art) return '<div class="card"><h3>Craque da temporada</h3><p class="mudo">Aparece quando houver gols registrados.</p></div>';
     const corpo = M.fotosCorpoMap.get(norm(art.nome));
-    const media = jogos ? (art.g / jogos).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '0';
+    const ga = art.g + art.a;
+    const media = jogos ? (ga / jogos).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) : '0';
     return `<div class="card artilheiro">
-      <span class="artilheiro-marca" aria-hidden="true">${art.g}</span>
+      <span class="artilheiro-marca" aria-hidden="true">${ga}</span>
       <div class="artilheiro-texto">
-        <small class="sobretitulo">Artilheiro da temporada</small>
+        <small class="sobretitulo">Craque da temporada</small>
         <h2>${esc(art.nome)}</h2>
         <span class="artilheiro-info">${[art.pos, art.nac].filter(Boolean).map(esc).join(' · ')}</span>
         <div class="artilheiro-numeros">
+          <div><strong>${ga}</strong><small>gols + assist.</small></div>
           <div><strong>${art.g}</strong><small>gols</small></div>
           <div><strong>${art.a}</strong><small>assist.</small></div>
-          <div><strong>${media}</strong><small>gols por jogo</small></div>
+          <div><strong>${media}</strong><small>G+A por jogo</small></div>
         </div>
         <a class="botao secundario" href="#jogadores">Todos os jogadores →</a>
       </div>
@@ -917,7 +919,10 @@
     const gp = tab ? tab.gp : season.reduce((s, g) => s + g.gp, 0), gc = tab ? tab.gc : season.reduce((s, g) => s + g.gc, 0);
     const jogosTemp = tab ? tab.j : season.length;
     const st = playerStats(M, season);
-    const art = topBy(st, 'g'), gar = topBy(st, 'a');
+    const gar = topBy(st, 'a');
+    // Craque da temporada: mais participações em gols (gols + assistências); empate vai para quem fez mais gols.
+    let craque = null;
+    st.forEach(p => { const ga = p.g + p.a; if (ga > 0 && (!craque || ga > craque.g + craque.a || (ga === craque.g + craque.a && p.g > craque.g))) craque = p; });
     const forma = season.slice(-5).map(g => `<span class="res res-${g.res}" title="${esc(scoreline(M, g))}">${g.res}</span>`).join('');
     const last = M.episodes[M.episodes.length - 1];
 
@@ -956,7 +961,7 @@
 
       <section class="secao grid grid-2">
         ${tableCard(M)}
-        ${scorerCard(M, art, season.length)}
+        ${scorerCard(M, craque, season.length)}
       </section>
 
       ${last ? `<section class="secao"><div class="secao-topo"><h2>Último episódio</h2><a href="#episodios">Todos os episódios →</a></div><div class="ep-destaque">${episodeCard(M, last)}</div></section>` : ''}
