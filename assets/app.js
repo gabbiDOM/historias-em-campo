@@ -718,6 +718,10 @@
     </div>`;
   }
 
+  // Ícones do card do craque: bola (gols) e chuteira (assistências).
+  const ICONE_BOLA = '<svg class="craque-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 7.6l4.2 3-1.6 4.9H9.4l-1.6-4.9z" fill="#0b2914"/><path d="M12 7.6V2.2M16.2 10.6l5-1.7M14.6 15.5l3.2 4.4M9.4 15.5l-3.2 4.4M7.8 10.6l-5-1.7" stroke="#0b2914" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="10" fill="none" stroke="#0b2914" stroke-width="1.2"/></svg>';
+  const ICONE_CHUTEIRA = '<svg class="craque-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.2V13c0-.8.6-1.4 1.4-1.4h3l1.9-5.2c.2-.6.8-1 1.4-1h2.6c.9 0 1.5.8 1.3 1.6l-.4 1.8 4.6 2.2c1.9.9 3.2 2.1 3.2 3.9v1.3z" fill="#fff"/><path d="M10.6 8.6l2.4.9M10 10.4l2.4.9M9.4 12.2l2.4.9" stroke="#0b2914" stroke-width="1.2" stroke-linecap="round"/><path d="M2.5 16.4h19.5v1.2c0 .5-.4.9-.9.9H3.4c-.5 0-.9-.4-.9-.9z" fill="#b9f28c"/><path d="M5 18.6v1.6M9.5 18.6v1.6M17.5 18.6v1.6" stroke="#b9f28c" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
   // Craque da temporada (mais gols + assistências): usa a foto de corpo inteiro (fotos-corpo.json) quando existir.
   function scorerCard(M, art, jogos) {
     if (!art) return '<div class="card"><h3>Craque da temporada</h3><p class="mudo">Aparece quando houver gols registrados.</p></div>';
@@ -727,14 +731,20 @@
     return `<div class="card artilheiro">
       <span class="artilheiro-marca" aria-hidden="true">${ga}</span>
       <div class="artilheiro-texto">
-        <small class="sobretitulo">Craque da temporada</small>
+        <small class="craque-selo">★ Craque da temporada</small>
         <h2>${esc(art.nome)}</h2>
         <span class="artilheiro-info">${[art.pos, art.nac].filter(Boolean).map(esc).join(' · ')}</span>
-        <div class="artilheiro-numeros">
-          <div><strong>${ga}</strong><small>gols + assist.</small></div>
-          <div><strong>${art.g}</strong><small>gols</small></div>
-          <div><strong>${art.a}</strong><small>assist.</small></div>
-          <div><strong>${media}</strong><small>G+A por jogo</small></div>
+        <div class="craque-ga">
+          <small>Participações em gols</small>
+          <strong>${ga}</strong>
+        </div>
+        <div class="craque-split">
+          <div title="Gols">${ICONE_BOLA}<strong>${art.g}</strong><small>gols</small></div>
+          <div title="Assistências">${ICONE_CHUTEIRA}<strong>${art.a}</strong><small>assist.</small></div>
+        </div>
+        <div class="craque-media">
+          <small>G+A por jogo</small>
+          <strong>${media}</strong>
         </div>
         <a class="botao secundario" href="#jogadores">Todos os jogadores →</a>
       </div>

@@ -306,10 +306,29 @@ tr.fora td { opacity: .65; }
 .artilheiro .sobretitulo { color: #b9f28c; }
 .artilheiro h2 { font-size: 44px; }
 .artilheiro-info { opacity: .8; font-size: 14px; }
-.artilheiro-numeros { display: flex; gap: 10px 16px; margin: 10px 0 16px; flex-wrap: wrap; }
-.artilheiro-numeros strong { display: block; font: 700 40px/1 "Barlow Condensed", sans-serif; }
-.artilheiro-numeros small { opacity: .75; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-.artilheiro .botao { margin-top: auto; align-self: flex-start; }
+/* selo, participações em gols, bola/chuteira e média */
+.craque-selo {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; padding: 6px 12px;
+  border-radius: 999px; background: linear-gradient(135deg, #d4ff8f, #8ee53f); color: #0b2914; white-space: nowrap;
+  font-weight: 800; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 0 0 4px rgba(185, 242, 140, .14), 0 6px 18px rgba(142, 229, 63, .3);
+}
+.craque-ga, .craque-media { display: flex; flex-direction: column; }
+.craque-ga { margin-top: 10px; }
+.craque-ga small, .craque-media small, .craque-split small { opacity: .75; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.craque-ga strong { font: 700 68px/.9 "Barlow Condensed", sans-serif; text-shadow: 0 4px 18px rgba(0, 0, 0, .35); }
+.craque-split { display: flex; gap: 8px; margin: 6px 0 2px; }
+.craque-split > div {
+  display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
+  padding: 6px 12px 6px 8px; border-radius: 12px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.craque-icone { grid-row: 1 / 3; width: 26px; height: 26px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35)); }
+.craque-split strong { font: 700 26px/1 "Barlow Condensed", sans-serif; }
+.craque-split small { font-size: 10px; }
+.craque-media { margin: 12px 0 16px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .14); align-self: flex-start; min-width: 60%; }
+.craque-media strong { font: 700 48px/1 "Barlow Condensed", sans-serif; color: #b9f28c; }
+.artilheiro .botao { margin-top: auto; align-self: flex-start; white-space: nowrap; }
 .artilheiro-foto { position: relative; display: flex; align-items: flex-end; justify-content: center; }
 .artilheiro-foto img { position: absolute; bottom: 0; right: -6%; height: 97%; width: 116%; object-fit: contain; object-position: bottom center; transform: scale(1.4); transform-origin: 60% 100%; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
 .artilheiro-foto .avatar { margin: auto; }
@@ -699,7 +718,8 @@ th[data-tsort].ordenado { color: var(--text); }
   .escudo-clube.grande { width: 44px; height: 44px; }
   .artilheiro { grid-template-columns: minmax(0, 1fr) minmax(0, 42%); min-height: 300px; }
   .artilheiro h2 { font-size: 34px; }
-  .artilheiro-numeros strong { font-size: 32px; }
+  .craque-ga strong { font-size: 56px; }
+  .craque-media strong { font-size: 40px; }
   .artilheiro-texto { padding: 18px; }
   .nacionalidades li { grid-template-columns: minmax(80px, 120px) minmax(0, 1fr) 24px; }
   .hero-temporada { grid-template-columns: 1fr; padding: 0; }
