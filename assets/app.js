@@ -748,7 +748,7 @@
         </div>
         <a class="botao secundario" href="#jogadores">Todos os jogadores →</a>
       </div>
-      <div class="artilheiro-foto">${corpo ? `<img src="${esc(corpo)}" alt="${esc(art.nome)}" onerror="this.remove()">` : avatar(art, 'gigante')}</div>
+      <div class="artilheiro-foto">${corpo ? `<img src="${esc(corpo)}" alt="${esc(art.nome)}" onload="if (this.naturalHeight > this.naturalWidth * 1.4) this.classList.add('alta')" onerror="this.remove()">` : avatar(art, 'gigante')}</div>
     </div>`;
   }
 
